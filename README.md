@@ -1,5 +1,5 @@
 
-# vantachile | personal portfolio & derivatives terminal
+# vantachile personal portfolio & derivatives terminal
 
 <p align="center">
   <strong>a personal portfolio built like a terminal from another world.</strong>
