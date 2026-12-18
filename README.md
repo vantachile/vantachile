@@ -15,21 +15,13 @@ the background phase
 a dynamic, dark-mode terminal canvas rendered with modern web primitives, serving as the structural foundation of the interface.
 
 the main website phase
-this layer contains the core content — order books, black-box forge controls, syndicate ops, wallet views, and case-study sections. structurally clean and sharp so telemetry and motion can breathe.
+this layer contains the core content order books, black-box forge controls, syndicate ops, wallet views, and case-study sections. structurally clean and sharp so telemetry and motion can breathe.
 
 the fluid animation layer (above all)
 a real-time interactive overlay using blend modes, haptic hooks, and synthesized web audio feedback that responds to user input with depth and precision.
 
 🪟 "window" effect
 throughout the layout, intentional cut-out panels and bottom-sheet drawers let underlying telemetry and motion bleed through, creating a surreal, high-craft terminal feel.
-
-⚙️ tech stack
-framework: react + vite (telegram mini app ready)
-backend & bot: python, fastapi, sqlalchemy 2.0 async, aiosqlite (wal mode), aiogram 3.x
-animation & audio: gsap / motion transitions, web audio api synthesizer
-styling: tailwind css / css modules
-payments & auth: telegram stars (xtr), xrocket pay api (usdt/ton), hmac-sha256 initdata verification
-hosting: vercel / render / termux / sqlite local persistence
 
 📸 assets & privacy notice
 client-specific visuals, production keys, and private wallet data are omitted or replaced to respect security and privacy.
@@ -47,7 +39,7 @@ you are welcome to fork, rebrand, study, and build upon this project for your ow
 💬 telegram: @vantachile
 🪪 handle: @vantachile
 
-thank you for checking out aethelgrid. i hope this repository helps you build a sharper portfolio and your own creative work
+thank you for checking out vantachile. i hope this repository helps you build a sharper portfolio and your own creative work
 
 the site is hosted on github pages
 
