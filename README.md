@@ -1,80 +1,53 @@
-# vantachile portfolio
+# vantachile personal portfolio & derivatives terminal
 
-hey im vantachile and this is the story of how i put my portfolio together
+this is the open-access source code and design foundation for vantachile, built to push the creative and technical limits of fintech-meets-cyberpunk interfaces. the project blends high-density terminal ux, layered visuals, and real system mechanics to give builders and designers a real starting point for their own portfolio.
 
-telegram @vantachile
+a lot of time, scrapped ideas, rewrites, and late-night debugging went into this repository so people who want to craft their own portfolio design do not have to start from a blank screen.
 
-## where it started
+⭐ show some love
+if you find this project useful, inspiring, or just cool, please consider giving it a star on github!
+your support helps keep this open for new creators. thank you! 🙏
 
-i didnt start from an empty folder the original design and development is by evangelos giatsidis and its shared under the mit license so big thanks to him
+🧠 concept & structure
+the visual foundation of aethelgrid is built around a three-phase layering system:
 
-i took that base and started turning it into my own thing
+the background phase
+a dynamic, dark-mode terminal canvas rendered with modern web primitives, serving as the structural foundation of the interface.
 
-## what its built with
+the main website phase
+this layer contains the core content — order books, black-box forge controls, syndicate ops, wallet views, and case-study sections. structurally clean and sharp so telemetry and motion can breathe.
 
-next js and react for the pages and components
+the fluid animation layer (above all)
+a real-time interactive overlay using blend modes, haptic hooks, and synthesized web audio feedback that responds to user input with depth and precision.
 
-sass modules so every block keeps its own styles and nothing leaks into the rest of the site
+🪟 "window" effect
+throughout the layout, intentional cut-out panels and bottom-sheet drawers let underlying telemetry and motion bleed through, creating a surreal, high-craft terminal feel.
 
-gsap with scrolltrigger for everything that moves when you scroll
+⚙️ tech stack
+framework: react + vite (telegram mini app ready)
+backend & bot: python, fastapi, sqlalchemy 2.0 async, aiosqlite (wal mode), aiogram 3.x
+animation & audio: gsap / motion transitions, web audio api synthesizer
+styling: tailwind css / css modules
+payments & auth: telegram stars (xtr), xrocket pay api (usdt/ton), hmac-sha256 initdata verification
+hosting: vercel / render / termux / sqlite local persistence
 
-lenis for that soft smooth scrolling
+📸 assets & privacy notice
+client-specific visuals, production keys, and private wallet data are omitted or replaced to respect security and privacy.
+do not reuse private credentials or branding without permission.
 
-three js with custom shaders for the background and the fluid effect that follows your pointer
+📄 license & attribution
+this project is open access for learning, remixing, and portfolio building under attribution.
 
-## step one getting it running
+if you use this code, design, or parts of it in your portfolio, credit is required:
+"original concept and development by vantachile"
 
-first i installed the packages with npm ci and started the local server with npm run dev
+you are welcome to fork, rebrand, study, and build upon this project for your own portfolio, but do not strip attribution or claim the original work as solely yours.
 
-then i clicked through every page on desktop and on my phone to understand which component draws what
+📬 contact
+💬 telegram: @vantachile
+🪪 handle: @vantachile
 
-the pages live in src pages and the shared stuff like the menu footer loader and scrollbar lives in src components
-
-## step two making it mine
-
-i put my name vantachile across the site
-
-contacts live in one file inside src constants so i only have to change them in one place
-
-projects are in their own file there too which means adding new work doesnt require touching the layout
-
-the companies block sits in the clients component
-
-## step three killing the photos
-
-a regular photo felt boring so i replaced it on both the home page and the about page with a real 3d scene made in three js
-
-it lives in one component called gumscene
-
-the gum is a high detail sphere pushed around with sine noise so it looks chewed and it morphs into a flat splat when it hits
-
-a glossy material with clearcoat and a room environment gives it that wet shine
-
-## the envelope
-
-on the home page the gum lands first and a second later the envelope flies in
-
-when you scroll the flap turns over in 3d and the business card slides out while the letters fly together one by one
-
-the card is drawn on a canvas and used as a texture
-
-## the little person
-
-on the about page a bigger piece of gum drops melts into a puddle and a smiling guy grows out of it
-
-his quote shows up under him when he is done
-
-## details i cared about
-
-people who turn on reduced motion in their system see the finished picture right away without the flying around
-
-the animations wait for the loading screen to finish so you actually see them
-
-animations get cleaned up when you leave the page so they dont pile up
-
-i removed the quote from the home page so the animation has room to breathe
-
-## putting it online
+thank you for checking out aethelgrid. i hope this repository helps you build a sharper portfolio and your own creative work
 
 the site is hosted on github pages
 
