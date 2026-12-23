@@ -1,0 +1,27 @@
+@import '@src/styles/functions';
+
+.root {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  align-items: start;
+  row-gap: calc(var(--layout-columns-gap) * 4);
+  padding-top: 0;
+  min-width: 0;
+
+  .detailsContainer {
+    grid-column: 1 / 17;
+    min-width: 0;
+  }
+
+  .galleryContainer {
+    grid-column: 1 / 17;
+    min-width: 0;
+  }
+
+  @include mobile {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    row-gap: calc(var(--layout-columns-gap) * 2);
+    .detailsContainer, .galleryContainer { grid-column: 1 / 7; }
+  }
+}

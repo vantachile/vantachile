@@ -1,0 +1,99 @@
+@import '@src/styles/functions';
+
+.root {
+  position: relative;
+  min-height: 100svh;
+  padding-top: clamp(110px, 13vh, 170px);
+  padding-bottom: clamp(34px, 6vh, 76px);
+  overflow: hidden;
+  color: #201b27;
+  background: #fff;
+
+  .heading {
+    max-width: 760px;
+    margin: 0 0 clamp(24px, 4vh, 48px) 4%;
+    h1 { margin-top: 12px; max-width: 720px; line-height: 0.98; }
+  }
+
+  .eyebrow {
+    display: block;
+    color: #927c9b;
+    font-size: 10px;
+    letter-spacing: 0.17em;
+    line-height: 1.5;
+  }
+
+  .content {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr);
+    align-items: center;
+    gap: clamp(20px, 4vw, 72px);
+    min-height: 62vh;
+  }
+
+  .sceneColumn { min-width: 0; }
+  .scene {
+    width: 100%;
+    height: clamp(500px, 62vh, 760px);
+    min-height: 500px;
+    position: relative;
+    filter: drop-shadow(0 24px 30px rgba(49, 32, 65, 0.13));
+  }
+
+  .hint {
+    margin: -8px 0 0 6%;
+    color: #93899b;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+  }
+
+  .copy {
+    max-width: 490px;
+    padding: 20px 4% 20px 0;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+    &.shown { opacity: 1; transform: none; }
+    h2 { margin: 16px 0 22px; line-height: 1.02; }
+    p {
+      color: #625b68;
+      font-size: clamp(14px, 1.05vw, 17px);
+      line-height: 1.75;
+      margin: 0 0 18px;
+    }
+  }
+
+  .signature {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: clamp(30px, 5vh, 58px);
+    padding-top: 18px;
+    border-top: 1px solid #e7e1e9;
+    span { color: #927c9b; font-size: 9px; letter-spacing: 0.16em; }
+    strong { font-size: clamp(15px, 1.3vw, 19px); font-weight: 500; }
+  }
+
+  .footerLine {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin: clamp(22px, 4vh, 42px) 4% 0;
+    padding-top: 14px;
+    border-top: 1px solid #eeeaf0;
+    color: #9a929f;
+    font-size: 9px;
+    letter-spacing: 0.13em;
+  }
+
+  @include mobile {
+    padding-top: 105px;
+    padding-bottom: 32px;
+    .heading { margin: 0 0 18px; }
+    .content { grid-template-columns: 1fr; gap: 8px; }
+    .scene { height: 88vw; min-height: 370px; max-height: 560px; }
+    .hint { margin: -2px 0 0 2%; font-size: 8px; }
+    .copy { padding: 24px 0 0; opacity: 1; transform: none; }
+    .footerLine { margin: 30px 0 0; font-size: 8px; }
+  }
+}

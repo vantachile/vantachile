@@ -1,0 +1,186 @@
+@import '@src/styles/functions';
+
+.root {
+  position: relative;
+  padding-top: calc(var(--layout-columns-gap) * 6);
+  background-color: var(--white);
+  box-shadow: 0 0 0 calc(var(--layout-columns-gap) * 0.5) var(--white);
+  @include mobile {
+    padding-top: calc(var(--layout-columns-gap) * 4);
+  }
+  color: #211b25;
+  .nameContainer {
+    position: relative;
+    display: flex;
+
+    flex-direction: column;
+
+    > span {
+      color: #211b25;
+    }
+  }
+  .container {
+    margin-top: calc(var(--layout-columns-gap) * 2);
+
+    align-items: center;
+
+    .descWrapper {
+      position: relative;
+      font-style: italic;
+
+      grid-column: 3 / 7;
+      @include mobile {
+        margin-top: calc(var(--layout-columns-gap) * 1);
+        grid-column: 2 / 6;
+      }
+
+      // &:after {
+      //   display: block;
+      //   content: '';
+      //   margin-top: var(--layout-columns-gap);
+      //   background-color: var(--black);
+      //   width: 30%;
+      //   height: 2px;
+      //   bottom: 0;
+      // }
+    }
+
+    .descWrapperBottom {
+      grid-column: 9 / 15;
+      @include mobile {
+        grid-column: 1 / 7;
+        margin-top: calc(var(--layout-columns-gap) * 1);
+      }
+
+      .buttonContainer {
+        margin-top: var(--layout-columns-gap);
+        width: max-content;
+      }
+    }
+    .imageContainer {
+      height: 53vw;
+      position: relative;
+      grid-column: 1 / 9;
+      @include mobile {
+        height: 110vw;
+        grid-column: 1 / 7;
+      }
+      > img {
+        @include mobile {
+          border-radius: calc(var(--layout-columns-gap) * 0.5);
+        }
+        border-radius: calc(var(--layout-columns-gap) * 1);
+      }
+    }
+  }
+}
+
+/* A more balanced introduction: the letter stays on the left and the story has room to breathe. */
+.root {
+  .container {
+    align-items: start;
+    .imageContainer {
+      height: clamp(420px, 43vw, 680px);
+      filter: drop-shadow(0 24px 38px rgba(71, 54, 81, 0.13));
+      grid-column: 1 / 9;
+      @include mobile {
+        height: 92vw;
+        grid-column: 1 / 7;
+      }
+    }
+    .descWrapperBottom {
+      grid-column: 9 / 17;
+      padding-top: clamp(20px, 4vw, 72px);
+      @include mobile {
+        grid-column: 1 / 7;
+        padding-top: 0;
+      }
+      h6 {
+        color: #24202a;
+        line-height: 1.5;
+        margin-bottom: 0.3em;
+      }
+      .details {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.45rem;
+        margin-top: clamp(34px, 5vw, 76px);
+        padding-top: 1.4rem;
+        border-top: 1px solid rgba(25, 20, 30, 0.18);
+        max-width: 38rem;
+        span {
+          margin-top: 0.8rem;
+          color: #8d7890;
+          font-size: 10px;
+          letter-spacing: 0.14em;
+        }
+        p {
+          margin: 0;
+          color: #514b55;
+          font-size: clamp(12px, 0.95vw, 15px);
+          line-height: 1.55;
+        }
+      }
+    }
+  }
+}
+
+/* Reality is a Playground: one pinned, full-viewport scroll journey. */
+.root {
+  overflow: visible;
+  isolation: isolate;
+  .worldContainer { position: relative; width: 100%; margin-top: clamp(24px, 4vw, 64px); }
+}
+.root :global(.reality-world) { position: relative; display: block; width: 100%; max-width: 100%; height: 700vh; min-height: 0; padding: 0; margin-left: 0; margin-right: 0; overflow: visible; isolation: isolate; background: var(--white); color: #171923; font-family: inherit; box-shadow: none; }
+.root :global(.reality-world__sticky) { position: relative; top: 0; width: 100%; height: 100vh; height: 100dvh; min-height: 560px; overflow: hidden; background: var(--white); }
+.root :global(.reality-world__canvas), .root :global(.reality-world__grain) { position: absolute; inset: 0; }
+.root :global(.reality-world__canvas) { z-index: 0; width: 100%; height: 100%; overflow: hidden; }
+.root :global(.reality-world__canvas canvas) { display: block; width: 100%; height: 100%; }
+.root :global(.reality-world__grain) { z-index: 1; pointer-events: none; opacity: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E"); }
+.root :global(.reality-world__topline), .root :global(.reality-world__progress) { position: absolute; z-index: 3; right: clamp(22px, 5vw, 84px); left: clamp(22px, 5vw, 84px); display: flex; justify-content: center; text-align: center; gap: 20px; color: rgba(30,36,52,.58); font-size: 9px; font-weight: 600; letter-spacing: .2em; }
+.root :global(.reality-world__topline) { top: 34px; }
+.root :global(.reality-world__progress) { bottom: 30px; }
+.root :global(.reality-world__copy) { position: absolute; z-index: 2; top: 50%; left: 50%; width: min(900px, calc(100% - 64px)); max-width: 900px; text-align: center; opacity: 0; pointer-events: none; color: #171923; text-shadow: 0 8px 34px rgba(20,35,60,.08); will-change: transform,opacity,filter; }
+.root :global(.reality-world__copy--two) { left: 50%; width: min(820px, calc(100% - 64px)); text-align: center; }
+.root :global(.reality-world__copy--three) { left: 50%; width: min(1000px, calc(100% - 64px)); text-align: center; transform: translate(-50%,42px); }
+.root :global(.reality-world__copy--four) { left: 50%; width: min(860px, calc(100% - 64px)); text-align: center; }
+.root :global(.reality-world__copy--five) { left: 50%; }
+.root :global(.reality-world__eyebrow) { display: block; margin-bottom: clamp(14px,2vw,28px); color: #637b9e; font-size: 10px; font-weight: 700; letter-spacing: .24em; }
+.root :global(.reality-world__copy h2) { margin: 0 auto; max-width: 100%; color: #151b28; font-size: clamp(38px,6.4vw,100px); font-weight: 800; line-height: .98; letter-spacing: -.065em; text-wrap: balance; overflow-wrap: break-word; }
+.root :global(.reality-world__copy h2 em) { color: #607fa9; font-style: normal; }
+.root :global(.reality-world__copy p) { max-width: 560px; margin: 24px auto 0; color: rgba(35,43,58,.78); font-size: clamp(13px,1.15vw,17px); line-height: 1.65; letter-spacing: .01em; }
+.root :global(.reality-world__copy--two p), .root :global(.reality-world__copy--four p) { margin-right: auto; margin-left: auto; }
+.root :global(.reality-world__copy--three p) { margin-right: auto; margin-left: auto; }
+@media (max-width: 700px) {
+  .root :global(.reality-world) { height: 650vh; min-height: 0; }
+  .root :global(.reality-world__sticky) { height: 100svh; min-height: 520px; }
+  .root :global(.reality-world__topline), .root :global(.reality-world__progress) { right: 18px; left: 18px; font-size: 8px; letter-spacing: .13em; }
+  .root :global(.reality-world__topline) { top: 20px; }
+  .root :global(.reality-world__progress) { bottom: 18px; }
+  .root :global(.reality-world__copy), .root :global(.reality-world__copy--two), .root :global(.reality-world__copy--four), .root :global(.reality-world__copy--five) { top: 48%; right: auto; left: 50%; width: calc(100% - 40px); max-width: none; text-align: center; }
+  .root :global(.reality-world__copy--three) { right: auto; left: 50%; width: calc(100% - 40px); text-align: center; }
+  .root :global(.reality-world__copy h2) { font-size: clamp(27px,7.2vw,48px); line-height: 1.04; letter-spacing: -.055em; max-width: 100%; overflow-wrap: break-word; text-wrap: balance; }
+  .root :global(.reality-world__copy--three) { top: 46%; right: auto; left: 50%; width: calc(100% - 36px); max-width: none; padding: 0 2px; text-align: center; }
+  .root :global(.reality-world__copy--three h2) { font-size: clamp(25px,6.8vw,44px); line-height: 1.06; letter-spacing: -.05em; text-wrap: balance; overflow-wrap: break-word; }
+  .root :global(.reality-world__copy--three p) { max-width: 32ch; margin: 15px auto 0; }
+  .root :global(.reality-world__copy p) { max-width: 34ch; margin: 17px auto 0; font-size: 13px; }
+  .root :global(.reality-world__copy--two p), .root :global(.reality-world__copy--four p) { margin-right: auto; margin-left: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .root :global(.reality-world) { height: auto; min-height: 100vh; }
+  .root :global(.reality-world__sticky) { position: relative; min-height: 100vh; }
+  .root :global(.reality-world__copy) { opacity: 1; filter: none; transform: translateX(-50%); }
+}
+
+/* Keep the pinned scene and all responsive pages inside the viewport. */
+.root { max-width: 100%; min-width: 0; }
+.root :global(.reality-world__copy) { max-width: calc(100% - 48px); overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  .root :global(.reality-world__copy) { max-width: none; }
+  .root :global(.reality-world__copy h2) { overflow-wrap: normal; word-break: normal; }
+}
+
+@media (max-width: 700px) {
+  .root :global(.reality-world__copy) { box-sizing: border-box; max-height: calc(100svh - 130px); overflow: hidden; }
+  .root :global(.reality-world__copy--three h2) { word-break: normal; hyphens: none; }
+}

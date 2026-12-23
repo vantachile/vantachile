@@ -1,0 +1,136 @@
+@import '@src/styles/functions';
+
+.root {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 3rem) 0 clamp(1.5rem, 4vw, 4rem);
+  perspective: 1800px;
+  isolation: isolate;
+  background: #fff;
+
+  .galleryViewport {
+    grid-column: 1 / -1;
+    position: relative;
+    width: 100%;
+    min-height: min(76vh, 760px);
+    height: min(76vh, 760px);
+    overflow: hidden;
+    isolation: isolate;
+    background: #fff;
+  }
+
+  :global(.glass-shatter-canvas) {
+    position: absolute;
+    z-index: 5;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    canvas { display: block; width: 100%; height: 100%; }
+  }
+
+  .galleryTrack {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: clamp(2rem, 5vw, 5rem);
+    width: max-content;
+    min-height: 100%;
+    padding: 4.4rem max(8vw, calc((100vw - 1500px) / 2));
+    transform-style: preserve-3d;
+    will-change: transform, opacity;
+    opacity: 0;
+
+    &::before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      left: 0;
+      right: 0;
+      top: 1.5rem;
+      bottom: 1.5rem;
+      background: linear-gradient(180deg, #17191d, #050607 48%, #17191d);
+      box-shadow: 0 22px 55px rgba(0, 0, 0, .2), inset 0 1px 0 rgba(255,255,255,.22), inset 0 -1px 0 rgba(255,255,255,.16);
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      z-index: 3;
+      left: 0;
+      right: 0;
+      top: 2.15rem;
+      bottom: 2.15rem;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 5px 4px at 50% 50%, #f4f4f1 68%, transparent 74%) 0 0 / 34px 12px repeat-x,
+        radial-gradient(ellipse 5px 4px at 50% 50%, #f4f4f1 68%, transparent 74%) 0 100% / 34px 12px repeat-x;
+      opacity: .96;
+    }
+  }
+
+  .galleryItem {
+    flex: 0 0 min(72vw, 1080px);
+    width: min(72vw, 1080px);
+    min-width: 0;
+    position: relative;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    transform-style: preserve-3d;
+    transform-origin: 50% 50%;
+    will-change: transform;
+    backface-visibility: hidden;
+  }
+
+  .imageFrame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #fff;
+    transform: translateZ(1px);
+    box-shadow: 0 18px 45px rgba(0,0,0,.28), 0 2px 5px rgba(0,0,0,.12);
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      background: #fff;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+  }
+
+  @include mobile {
+    padding: 1rem 0 2rem;
+    .galleryViewport {
+      grid-column: 1 / 7;
+      min-height: 0;
+      height: auto;
+      overflow-x: auto;
+      overflow-y: hidden;
+      overscroll-behavior-x: contain;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    :global(.glass-shatter-canvas) { display: none; }
+    .galleryViewport::-webkit-scrollbar { display: none; }
+    .galleryTrack {
+      opacity: 1;
+      gap: 1.4rem;
+      min-height: 0;
+      padding: 3.2rem 7vw;
+      transform: none !important;
+    }
+    .galleryTrack::before { top: 1rem; bottom: 1rem; }
+    .galleryTrack::after { top: 1.45rem; bottom: 1.45rem; }
+    .galleryItem { flex: 0 0 86vw; width: 86vw; transform: none !important; }
+    .imageFrame { aspect-ratio: 4 / 3; }
+  }
+}

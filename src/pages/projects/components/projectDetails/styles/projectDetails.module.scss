@@ -1,0 +1,54 @@
+@import '@src/styles/functions';
+
+.root {
+  width: 100%;
+  min-width: 0;
+  padding: calc(var(--layout-columns-gap) * 3) 0 calc(var(--layout-columns-gap) * 2);
+  background: var(--white);
+  box-shadow: 0 0 0 var(--layout-columns-gap) var(--white);
+  box-sizing: border-box;
+
+  .kicker, .sectionLabel, .metaRow, .scopeNote > span {
+    font: 500 9px/1.5 sans-serif;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    opacity: .48;
+  }
+  .kicker { margin-bottom: 2rem; }
+  .heroGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(280px, 7fr);
+    gap: clamp(2rem, 7vw, 9rem);
+    align-items: end;
+  }
+  .title { margin: 0; line-height: .9; letter-spacing: -.065em; overflow-wrap: anywhere; }
+  .company { margin: 1rem 0 0; font-size: 12px; opacity: .48; }
+  .lead { max-width: 760px; margin: 0; font-size: clamp(18px, 2vw, 28px); line-height: 1.38; letter-spacing: -.035em; }
+  .metaRow { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding: 1.2rem 0; margin-top: 2.5rem; border-top: 1px solid rgba(20,20,20,.15); border-bottom: 1px solid rgba(20,20,20,.15); }
+  .narrative { padding-top: 1rem; }
+  .section {
+    display: grid;
+    grid-template-columns: minmax(130px, 2fr) minmax(0, 8fr);
+    gap: clamp(1.5rem, 5vw, 6rem);
+    padding: clamp(2rem, 4vw, 4.5rem) 0;
+    border-bottom: 1px solid rgba(20,20,20,.13);
+    > div:last-child { max-width: 940px; }
+    h2 { margin: 0 0 1.1rem; font-size: clamp(22px, 3vw, 38px); line-height: 1.05; letter-spacing: -.045em; font-weight: 400; }
+    p { margin: 0 0 1.15rem; max-width: 78ch; font-size: clamp(14px, 1.05vw, 16px); line-height: 1.82; opacity: .76; }
+    p:last-child { margin-bottom: 0; }
+  }
+  .sectionLabel { padding-top: .35rem; }
+  .scopeNote { display: grid; grid-template-columns: minmax(130px, 2fr) minmax(0, 8fr); gap: clamp(1.5rem, 5vw, 6rem); padding: 2rem 0; }
+  .scopeNote p { margin: 0; max-width: 850px; font-size: 12px; line-height: 1.7; opacity: .56; }
+  .buttonContainer { display: flex; flex-wrap: wrap; gap: 1rem; padding-top: 1rem; }
+
+  @include mobile {
+    padding-top: calc(var(--layout-columns-gap) * 2);
+    .heroGrid { grid-template-columns: 1fr; gap: 1.5rem; }
+    .lead { font-size: 19px; }
+    .metaRow { margin-top: 1.5rem; }
+    .section, .scopeNote { grid-template-columns: 1fr; gap: .8rem; padding: 1.7rem 0; }
+    .section h2 { font-size: 25px; }
+    .section p { font-size: 14px; line-height: 1.72; }
+  }
+}
